@@ -1,0 +1,422 @@
+/* CSS Document */
+
+       /* General Styling */
+        :root {
+            --primary-blue: #007BFF;
+            --light-blue: #E0F7FA;
+            --white: #FFFFFF;
+            --text-color: #333;
+            --poppins: 'Poppins', sans-serif;
+			--try-bckgrnd: #BDE2E9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--poppins);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--try-bckgrnd);
+        }
+
+        /* The .container class is now largely handled by Bootstrap, but you can keep it for your max-width if you prefer */
+        .container {
+            max-width: 1200px; /* Keep your custom max-width if desired */
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            margin-bottom: 20px; /* Bootstrap's h1-h6 have default margins, may need adjustment */
+        }
+
+        p {
+            margin-bottom: 15px; /* Bootstrap's p also has default margins */
+        }
+
+        /* .btn is now overridden by Bootstrap's .btn and .btn-primary, you can remove or adjust your custom .btn if it conflicts */
+        .btn {
+            /* display: inline-block; - Bootstrap handles this */
+            /* background-color: var(--primary-blue); - Use .btn-primary */
+            /* color: var(--white); - Use .btn-primary */
+            /* padding: 12px 25px; - Bootstrap .btn has default padding */
+            text-decoration: none;
+            /* border-radius: 5px; - Bootstrap .btn has default border-radius */
+            transition: background-color 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            /* background-color: #0056b3; - Bootstrap .btn-primary:hover handles this */
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav ul li {
+            margin-left: 30px;
+        }
+
+        .nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav ul li a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url("../KenyaSprings/Images/hero.png") no-repeat center center/cover; /* Placeholder background image */
+            color: var(--white);
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay for readability */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        /* Sections Styling */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-blue);
+        }
+
+        .section-title {
+            font-size: 45px;
+            margin-bottom: 50px;
+            color: var(--primary-blue);
+        }
+
+        /* About Us */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* Products */
+        /* .products-grid is replaced by Bootstrap .row and .col classes */
+        /* You might want to remove this if Bootstrap's grid is sufficient */
+        /* .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        } */
+
+        .product-item {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: left;
+            transition: transform 0.3s ease;
+            height: 100%; /* Ensure uniform height within grid */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-item img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: #f0f0f0; /* Placeholder background for image */
+            height: 200;
+            object-fit: cover;
+        }
+
+        .product-item h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .product-item p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Allows paragraph to take available space */
+        }
+
+        /* Why Choose Us */
+        /* .why-choose-grid is replaced by Bootstrap .row and .col classes */
+        /* You might want to remove this if Bootstrap's grid is sufficient */
+        /* .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        } */
+
+        .feature-box {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            transition: transform 0.3s ease;
+            height: 100%; /* Ensure uniform height within grid */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center; /* Center content within feature box */
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-box .icon {
+            font-size: 50px; /* Adjust size for Font Awesome icons */
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+            width: auto; /* Remove fixed width if Font Awesome is used */
+        }
+
+		.icon img{
+			max-width: 100px; /* Adjust max-width for partner logos */
+            height: auto;
+            margin-bottom: 20px;
+		}
+
+        .feature-box h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+        .feature-box p {
+            font-size: 16px;
+        }
+
+        /* Testimonials */
+        /* The .testimonials-carousel custom flex styles are still useful,
+           but you'll manage spacing with Bootstrap's utility classes like me-4 */
+        .testimonials-carousel {
+            /* display: flex; - now handled by Bootstrap d-flex */
+            overflow-x: auto; /* Enables horizontal scrolling for "carousel" effect */
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            /* padding-bottom: 20px; - Use Bootstrap pb-4 */
+            /* margin-top: 50px; - Use Bootstrap mt-5 */
+        }
+
+        .testimonial-item {
+            flex: 0 0 100; /*now handled by Bootstrap flex-shrink-0 */
+            width: 80%; /*This is handled inline as it's specific to carousel item responsiveness */
+            max-width: 400px; /* - This is handled inline */
+            margin: 0 20px; /* Use Bootstrap me-4 */
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center; /* Changed to center for testimonials */
+            scroll-snap-align: center;	
+        }
+
+
+
+
+        .testimonial-item img {
+            width: 80px;
+            height: 80px;
+            /* border-radius: 50%; - now handled by Bootstrap rounded-circle */
+            object-fit: cover;
+            /* margin-bottom: 15px; - now handled by Bootstrap mb-3 */
+            background-color: #f0f0f0; /* Placeholder background for image */
+        }
+
+        .testimonial-item p {
+            font-style: italic;
+            font-size: clamp (1rem, 2vw, 1.35rem);
+            margin-bottom: 15px;
+			margin-left: auto;
+			margin-right: auto;
+        }
+
+        .testimonial-item .customer-name {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 18px;
+        }
+
+
+
+		
+		/* Keyframe Animation for Auto-Scrolling */
+		/* This animation will continuously scroll the testimonials to the left */
+		@keyframes scrollTestimonials {
+    	0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* This calculates how much to shift.
+           (Number of items - 1) * 100% will show the last item fully.
+           To loop seamlessly, we need to shift by the total width of all items,
+           or if only one is visible at a time, shift by (N * 100vw).
+           Here, with 4 items, we need to shift by 400% of the container width.
+           But since we want *each* to be visible for 8s, a continuous scroll
+           will mean the transition is always happening.
+           For a "slide then stop for 8s" effect, JS is necessary.
+           For "continuously moving, taking 8s per item", this works.
+        */
+        transform: translateX(calc(-100% * var(--testimonial-count, 4))); /* Assuming 4 items, change if more */
+        /* To make it appear like a seamless loop, you'd typically duplicate the first item(s)
+           at the end of the carousel and animate to just before the duplicated item.
+           For a simple continuous scroll, this shifts all items off screen. */
+    }
+}
+
+/* Adjust animation for hover (optional: pause on hover) */
+.testimonial-carousel-container:hover .testimonial-carousel {
+    animation-play-state: paused;
+}
+
+
+/* Responsive adjustments for the testimonial section */
+@media (max-width: 767.98px) {
+    .testimonial-carousel-container {
+        max-width: 100%; /* Full width on smaller screens */
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .testimonial-item {
+        padding: 2rem 1rem;
+    }
+    .what-we-say-section h2 {
+        font-size: clamp(1.8rem, 6vw, 3rem);
+    }
+
+
+
+
+
+
+        /* Visit Us Section */
+        .visit-us {
+            display: flex; /* Now using Bootstrap row and col, but this custom flex might override for specific styling if needed */
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap; /* Allow wrapping on smaller screens */
+            gap: 40px; /* Space between info and map */
+        }
+
+        .visit-us .info {
+            flex: 1;
+            min-width: 300px; /* Ensure info block doesn't get too small */
+            text-align: left; /* Aligns text left */
+        }
+        .visit
+
+
+
+		/* Responsive Headings in Hero Section */
+		.hero-section h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); /* Responsive font size */
+    margin-bottom: 1rem;
+}
+		/* Responsive Paragraphs in Hero Section */
+		.hero-section p.lead {
+	   		font-size: clamp(1rem, 2vw, 1.5rem); /* Responsive font size */
+ 	   		margin-bottom: 2rem;
+		}
+
+
+
+		/* Responsive Headings in Hero Section */
+		.hero-section h1 {
+   			font-size: clamp(2.5rem, 5vw, 4.5rem); /* Responsive font size */
+    		margin-bottom: 1rem;
+}
+
+		/* Responsive Paragraphs in Hero Section */
+		.hero-section p.lead {
+   		 	font-size: clamp(1rem, 2vw, 1.5rem); /* Responsive font size */
+  		  	margin-bottom: 2rem;
+			}
+
+	
+	
+		.footer
+	{
+		padding-top: 30;
+		height: auto;
+		background-color: #BDE2E9;
+	}
+	
+	
+	
+	
+	
+	
+	
